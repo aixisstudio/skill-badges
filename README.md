@@ -1,71 +1,76 @@
+**English** | [Francais](README.fr.md) | [Espanol](README.es.md) | [Chinese](README.zh-CN.md) | [Japanese](README.ja.md) | [Russian](README.ru.md)
+
 # Skill Badges
 
-**English** | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh-CN.md) | [日本語](README.ja.md) | [Русский](README.ru.md)
+Show your stack in a profile README. Three techniques, from lightest to most polished, with the alignment tricks that actually work on GitHub.
 
-Skill icons & badges for your GitHub profile
+## Technique 1: icon rows with skillicons.dev (verified working)
 
-## ⚡ One-line skill badges for your README
-
-Powered by [skillicons.dev](https://skillicons.dev) — comma-separated icon names:
+One image, many icons:
 
 ```markdown
-![My Skills](https://skillicons.dev/icons?i=python,rust,js,ts,go,bash)
-![More](https://skillicons.dev/icons?i=docker,k8s,linux,git,github,vscode)
+![Skills](https://skillicons.dev/icons?i=py,js,ts,rust,go,react,fastapi,docker,linux,git&theme=dark)
 ```
 
-## 🎛️ Options
+| Parameter | Effect |
+|-----------|--------|
+| `i=` | comma-separated icon ids |
+| `theme=dark` or `light` | icon variant |
+| `perline=N` | icons per row (default 15) |
 
-| Param | Effect |
-|---|---|
-| `theme=light` | Light-mode icons |
-| `perline=6` | Icons per row |
-| `i=name1,name2` | Icon list |
+Icon ids are short names: `py`, `js`, `ts`, `rust`, `go`, `java`, `cpp`, `cs`, `kotlin`, `swift`, `php`, `ruby`, `bash`, `react`, `nextjs`, `vue`, `svelte`, `angular`, `tailwind`, `vite`, `nodejs`, `express`, `fastapi`, `django`, `flask`, `spring`, `graphql`, `postgres`, `mysql`, `sqlite`, `mongodb`, `redis`, `docker`, `kubernetes`, `terraform`, `ansible`, `aws`, `gcp`, `azure`, `cloudflare`, `nginx`, `linux`, `git`, `github`, `vscode`, `neovim`, `figma`, `electron`, `pytorch`, `tensorflow`, `apple`, `windows`.
+
+Trade-off: one external dependency. If the service is down, the whole row disappears.
+
+## Technique 2: shields.io tech badges (most reliable)
 
 ```markdown
-![Skills](https://skillicons.dev/icons?i=python,rust,go&theme=light&perline=3)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ```
 
-## 📚 Popular icon names
+See [readme-badges](https://github.com/aixisstudio/readme-badges) for 79 ready-made tech badges. Pick a style and stay consistent:
 
-`python` `rust` `javascript` `typescript` `go` `java` `cpp` `c` `rust` `php` `ruby` `swift` `kotlin` `dart` `html` `css` `react` `vue` `svelte` `nextjs` `nodejs` `django` `flask` `fastapi` `postgres` `mysql` `mongodb` `redis` `docker` `kubernetes` `aws` `gcp` `azure` `linux` `git` `github` `gitlab` `vscode` `vim` `neovim` `figma` `ps` `ai` `blender` `unity` `unreal` `raspberrypi` `arduino` `tensorflow` `pytorch`
+| Style | Look | Good for |
+|-------|------|----------|
+| `for-the-badge` | large, uppercase | profile headline stack |
+| `flat-square` | small, clean | dense lists |
+| `flat` | classic | project READMEs |
 
-> Full catalog: https://skillicons.dev — new icons ship regularly.
+## Technique 3: self-hosted SVGs (bulletproof)
 
-## 🧰 Extended icon sets
+Download icons from simple-icons.org, commit them to `assets/`, and reference them:
 
-### Languages row
 ```markdown
-<img src="https://skillicons.dev/icons?i=py,js,ts,rust,go,c,cpp,java,swift,ruby,php,kotlin&perline=12" />
+<img src="assets/python.svg" width="40" height="40" alt="Python"/>
 ```
 
-### Infrastructure row
+No third-party dependency. This is what to use for anything you cannot afford to break.
+
+## Layout tricks that work in GitHub markdown
+
 ```markdown
-<img src="https://skillicons.dev/icons?i=aws,gcp,azure,kubernetes,terraform,ansible,jenkins,githubactions&perline=12" />
+<!-- centered block -->
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+
+</div>
 ```
 
-### Creative row
-```markdown
-<img src="https://skillicons.dev/icons?i=figma,blender,ps,ai,ae,pr&perline=8" />
-```
+- Leave a **blank line** after `<div align="center">` or markdown inside will not render.
+- Consecutive image lines flow together; add a trailing space or put them on one line to control wrapping.
+- Set size with HTML: `<img src="..." height="28"/>` (markdown images cannot be resized).
+- Dark/light aware images: `<picture><source media="(prefers-color-scheme: dark)" srcset="dark.svg"><img src="light.svg"></picture>`.
+- Collapsible groups: `<details><summary>Backend</summary> ... </details>`.
 
-## 🎨 Theming
+## Design advice
 
-| Param | Effect |
-|---|---|
-| `&theme=dark` | Dark icons (default: light) |
-| `&perline=N` | Wrap every N icons |
-| `&i=` | Comma-separated icon list |
+1. **Group by role, not alphabet**: languages, frameworks, infrastructure.
+2. **Show what you actually use today.** Visitors can tell.
+3. **Under 20 icons.** A skills wall hides your real strengths.
+4. **Link a project per skill when you can** - proof beats a logo.
 
-## 🔤 Alternatives to skillicons
+## Related from aiXis Studio
 
-- **Shields static badges** — more customizable text
-- **simple-icons** (raw SVG) — `cdn.simpleicons.org/<name>/<hex>` — infinite brand set
-- **devicons** — `devicon.dev` — original icon font set
-- **techstack-icons** — `techstack-icons.vercel.app` — animated option
-
----
-Maintained by [aixisstudio](https://github.com/aixisstudio) — author of [Wiretap](https://github.com/aixisstudio/Wiretap), the open-source application firewall.
-
-## License
-
-MIT
+[readme-badges](https://github.com/aixisstudio/readme-badges) | [skill-badges](https://github.com/aixisstudio/skill-badges) | [animated-readme](https://github.com/aixisstudio/animated-readme) | [github-profile-templates](https://github.com/aixisstudio/github-profile-templates) | [github-achievements](https://github.com/aixisstudio/github-achievements) | **[Wiretap](https://github.com/aixisstudio/Wiretap)**
